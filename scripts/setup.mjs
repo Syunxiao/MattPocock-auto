@@ -84,6 +84,8 @@ async function main() {
     const changes = plan.actions.filter(a => a.action !== 'unchanged');
     console.log(t(`\nTarget: ${target}\nClient: ${args.host}; preset: ${args.preset}; skills: ${plan.skillCount}\nPlanned changes: ${changes.length} files/configuration entries`, `\n目标：${target}\n客户端：${args.host}；集合：${args.preset}；技能：${plan.skillCount}\n计划修改：${changes.length} 项文件或配置`));
     console.log(t('Includes workflow/, scripts/, skills/, adapters/, config/, vendor/ and selected client entries. Existing unmanaged conflicts stop installation.', '将接入 workflow/、scripts/、skills/、adapters/、config/、vendor/ 和所选客户端入口。发现已有文件冲突时停止安装。'));
+    for (const change of changes.filter(change => change.action.startsWith('merge-')))
+      console.log(`  ${change.path} [${change.action}]`);
     if (args.demo) console.log(t('Also creates the JSON CLI practice project. No Git commit or remote is created.', '同时创建 JSON CLI 练习项目，不创建 Git 提交或远程仓库。'));
     for (const name of args.host === 'both' ? ['claude', 'codex'] : [args.host]) if (!native[name]) console.log(t(`Client ${name} is not on PATH. Install/sign in to it before using the skill.`, `未在 PATH 中找到 ${name}。使用技能前请安装并登录该客户端。`));
     if (args.preview) { console.log(t('Preview finished; no files changed.', '预览完成，未修改文件。')); return; }
@@ -106,7 +108,7 @@ async function main() {
     console.log(`\ncd ${quotedTarget}`);
     console.log(t('Reopen your coding client in this directory. Explicitly select auto-development and paste:', '在该目录重新打开编码客户端，明确选择 auto-development 技能，然后粘贴：'));
     console.log(args.demo ? t('Add --json to node app.mjs NAME. Preserve the existing text output. Make test/ and acceptance/ tests pass. Use local task files; do not create commits, issues, PRs or pushes. Configure any required project permissions through the client normally.', '为 node app.mjs NAME 增加 --json 输出，保留现有文本输出，让 test/ 和 acceptance/ 的测试全部通过。使用本地任务文件，不创建提交、issue、PR 或推送。通过客户端正常配置所需项目权限。') : t('Describe your task and acceptance criteria. First configure verification-profile.json with this project’s actual checks.', '描述你的需求和验收标准。开始前请在 verification-profile.json 配置该项目真实的检查命令。'));
-    console.log(t('Installation checks do not prove a completed native workflow. See docs/host-smoke-matrix.md for tested clients.', '安装检查不代表原生工作流验收通过。客户端实测情况见 docs/host-smoke-matrix.md。'));
+    console.log(t('Installation checks do not prove a completed native workflow. Tested clients: ', '安装检查不代表原生工作流验收通过。客户端实测记录：') + 'https://github.com/Syunxiao/MattPocock-auto/blob/main/docs/host-smoke-matrix.md');
   } finally { input.close(); }
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

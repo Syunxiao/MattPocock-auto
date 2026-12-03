@@ -35,4 +35,4 @@ jobs:
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" auto-development.zip SHA256SUMS --verify-tag --generate-notes --prerelease
+        run: gh release create "$GITHUB_REF_NAME" auto-development.zip SHA256SUMS --verify-tag --notes-file "docs/releases/$GITHUB_REF_NAME.md" --prerelease

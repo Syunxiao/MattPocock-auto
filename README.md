@@ -6,6 +6,8 @@ The complete pinned [Matt Pocock skill library](https://github.com/mattpocock/sk
 
 ## First run
 
+[Download Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/auto-development.zip) · [SHA-256 checksums](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/SHA256SUMS) · [Five-minute start](docs/quickstart.md)
+
 Download the versioned `auto-development.zip` from [Releases](https://github.com/Syunxiao/MattPocock-auto/releases), extract everything, and run beside `package.json`:
 
 ```sh
@@ -26,7 +28,7 @@ Requirements for automatic development: Node.js **20+**, Python **3.10+**, Git a
 
 Download and extract a release ZIP (keep its complete directory), then run from the extracted root:
 
-The source preview is available at [Syunxiao/MattPocock-auto](https://github.com/Syunxiao/MattPocock-auto). Use **Code → Download ZIP**, or clone the repository. Release assets will appear on its Releases page when a version is published.
+The source is also available at [Syunxiao/MattPocock-auto](https://github.com/Syunxiao/MattPocock-auto) through **Code → Download ZIP** or Git clone. For a fixed version and checksum, use the ZIP and SHA256SUMS attached to a Preview Release.
 
 ```sh
 node scripts/install.mjs --target ../my-project --host both --preset full --preview
@@ -112,7 +114,7 @@ Modified owned files are protected; unowned same-name files cause a conflict. Un
 
 Generated entries, invocation metadata, full resource copying, adapter fixtures and real coordinator subprocess recovery are automated checks. They are **not** evidence that a native client delivered lifecycle events. The [host smoke matrix](docs/host-smoke-matrix.md) records native observations separately; untested clients/versions remain unverified. Desktop and IDE compatibility is not inferred from CLI tests. No general close/release API is fabricated.
 
-Native hooks read the active coordinator lease and execution binding. Without an authorized auto-development dispatch, or for another skill's agent, they do nothing. Codex hook data is supplied as a separate host-specific fragment until a real client run validates its installation path; explicit recovery CLI observation remains available to the orchestrator. Plugin manifests expose the skill collection; hook auto-enablement through a plugin is not claimed.
+Native hooks read the active coordinator lease and scoped execution identity. Without an authorized auto-development dispatch, or for another skill's agent, they do nothing. Project installation merges Claude hooks into `.claude/settings.json` and Codex hooks into `.codex/hooks.json`, preserving unrelated entries. Review and trust project hooks through the client's normal controls; installation does not grant trust or change global permissions. Explicit recovery CLI observation remains available. Plugin manifests expose the skill collection; hook auto-enablement through a plugin is not claimed.
 
 ## Source, license and release
 

@@ -6,6 +6,8 @@
 
 ## 第一次使用
 
+[直接下载 Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/auto-development.zip) · [SHA-256 校验文件](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/SHA256SUMS) · [五分钟上手](docs/quickstart.zh-CN.md)
+
 从 [Releases](https://github.com/Syunxiao/MattPocock-auto/releases) 下载版本对应的 `auto-development.zip`，完整解压，在包含 `package.json` 的目录执行：
 
 ```sh
@@ -28,7 +30,7 @@ node scripts/cli.mjs setup --demo --lang zh
 
 需要非交互安装时，在完整解压目录执行：
 
-源码预览位于 [Syunxiao/MattPocock-auto](https://github.com/Syunxiao/MattPocock-auto)。可以使用 **Code → Download ZIP** 下载，或克隆仓库；正式生成版本后，发行附件会出现在 Releases 页面。
+源码位于 [Syunxiao/MattPocock-auto](https://github.com/Syunxiao/MattPocock-auto)，可通过 **Code → Download ZIP** 下载或克隆。需要固定版本与校验文件时，使用 Preview Release 附带的 ZIP 和 SHA256SUMS。
 
 ```sh
 node scripts/install.mjs --target ../my-project --host both --preset full --preview
@@ -114,9 +116,9 @@ node scripts/install.mjs --target ../my-project --host both --uninstall
 
 ## 宿主支持与验证边界
 
-自动检查覆盖生成入口、调用权限、完整资源复制、adapter fixtures 和真实 coordinator 子进程恢复；这些不能证明原生客户端事件送达。[宿主记录](docs/host-smoke-matrix.md)单独记录实际观察。当前原生 CLI 探测被执行权限阻止，未完成原生全流程验收；未测试的版本仍未验证。CLI 测试不代表桌面端或 IDE 通过，不虚构 close/release API。
+自动检查覆盖生成入口、调用权限、完整资源复制、adapter fixtures 和真实 coordinator 子进程恢复；这些不能证明原生客户端事件送达。[宿主记录](docs/host-smoke-matrix.md)单独记录实际运行、完整流程和恢复结果；支持范围以该记录为准。未测试的版本仍未验证，CLI 测试不代表桌面端或 IDE 通过，不虚构 close/release API。
 
-原生 hooks 从活动 coordinator 租约及执行绑定读取身份；没有授权的自动开发任务或属于其他技能的事件直接跳过。Codex hooks 作为独立宿主片段提供，原生安装路径需要实测；编排器仍可通过明确的 recovery CLI 记录生命周期。插件 manifest 提供技能与专家定义，不宣称插件会自动启用 hooks 或部署项目运行文件。
+原生 hooks 从活动 coordinator 租约和本次执行身份读取上下文；没有授权的自动开发任务或属于其他技能的事件直接跳过。项目安装器将 Claude hooks 合并到 `.claude/settings.json`，将 Codex hooks 合并到 `.codex/hooks.json`，保留已有无关条目。通过客户端正常界面检查并信任项目 hooks；安装不会自动授予信任或修改全局权限。编排器仍可通过明确的 recovery CLI 记录生命周期。插件 manifest 提供技能与专家定义，不宣称插件会自动启用 hooks 或部署项目运行文件。
 
 ## 来源、许可与发布
 
