@@ -32,7 +32,7 @@ export function hostMetadata(sourceRoot, skill) {
 }
 
 export function expertContent(sourceRoot, name, host) {
-  const instructions = fs.readFileSync(path.join(sourceRoot, 'workflow/agents', experts[name]), 'utf8').trim();
+  const instructions = fs.readFileSync(path.join(sourceRoot, 'workflow/agents', experts[name]), 'utf8').replaceAll('\r\n', '\n').trim();
   const description = `Execute the authorized ${name} dispatch in the auto-development workflow.`;
   if (host === 'claude') return `---\nname: ${name}\ndescription: ${description}\n---\n\n${instructions}\n`;
   return `name = ${JSON.stringify(name)}\ndescription = ${JSON.stringify(description)}\ndeveloper_instructions = ${JSON.stringify(instructions)}\n`;
