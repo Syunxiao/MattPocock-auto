@@ -83,7 +83,7 @@ async function main() {
     const plan = tool('scripts/install.mjs', [...base, '--preview']);
     const changes = plan.actions.filter(a => a.action !== 'unchanged');
     console.log(t(`\nTarget: ${target}\nClient: ${args.host}; preset: ${args.preset}; skills: ${plan.skillCount}\nPlanned changes: ${changes.length} files/configuration entries`, `\n目标：${target}\n客户端：${args.host}；集合：${args.preset}；技能：${plan.skillCount}\n计划修改：${changes.length} 项文件或配置`));
-    console.log(t('Includes workflow/, scripts/, skills/, adapters/, config/, vendor/ and selected client entries. Existing unmanaged conflicts stop installation.', '将接入 workflow/、scripts/、skills/、adapters/、config/、vendor/ 和所选客户端入口。发现已有文件冲突时停止安装。'));
+    console.log(t('Runtime files go under .auto-development/toolkit/; only client discovery entries and settings are added at the project root. Existing unmanaged conflicts stop installation.', '运行文件统一放在 .auto-development/toolkit/；项目根目录只增加客户端发现入口和必要设置。遇到未受管文件冲突时会停止安装。'));
     for (const change of changes.filter(change => change.action.startsWith('merge-')))
       console.log(`  ${change.path} [${change.action}]`);
     if (args.demo) console.log(t('Also creates the JSON CLI practice project. No Git commit or remote is created.', '同时创建 JSON CLI 练习项目，不创建 Git 提交或远程仓库。'));

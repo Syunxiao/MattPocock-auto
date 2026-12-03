@@ -6,7 +6,7 @@
 
 ## 第一次使用
 
-[直接下载 Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/auto-development.zip) · [SHA-256 校验文件](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/SHA256SUMS) · [五分钟上手](docs/quickstart.zh-CN.md)
+[直接下载 Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.3/auto-development.zip) · [SHA-256 校验文件](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.3/SHA256SUMS) · [五分钟上手](docs/quickstart.zh-CN.md)
 
 从 [Releases](https://github.com/Syunxiao/MattPocock-auto/releases) 下载版本对应的 `auto-development.zip`，完整解压，在包含 `package.json` 的目录执行：
 
@@ -43,6 +43,8 @@ node scripts/doctor.mjs --target ../my-project
 ```sh
 node scripts/install.mjs --target ../my-project --host claude --preset standard
 ```
+
+安装后的支持文件统一放在 `.auto-development/toolkit/`。项目根目录不会再新增 `workflow/`、`scripts/`、`adapters/`、`config/`、`vendor/` 等源码目录，只保留客户端发现技能和专家所需文件、hooks/说明配置及运行数据目录。
 
 宿主可选 claude、codex、both。安装器保护已有自定义技能和说明文件，用托管区块合并指令、按事件和 matcher 去重合并 Claude hooks，并忽略目标项目运行数据。遇到冲突需合并用户修改，不会覆盖。同一宿主可分别选择 standard/full；选择性卸载会保留另一宿主。
 

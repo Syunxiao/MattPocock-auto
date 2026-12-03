@@ -40,7 +40,7 @@ test('documented install, verification-profile and doctor commands run in a clea
       version: 1,
       checks: [{ id: 'docs-smoke', name: 'Documented smoke check', program: process.execPath, args: ['-e', 'process.exit(0)'] }],
     }, null, 2)}\n`);
-    const verification = run('workflow/runner/verify.mjs', ['--profile', 'verification-profile.json', '--out', '.auto-development/verification/docs-smoke.json'], target);
+    const verification = run('.auto-development/toolkit/workflow/runner/verify.mjs', ['--profile', 'verification-profile.json', '--out', '.auto-development/verification/docs-smoke.json'], target);
     assert.equal(verification.status, 0, verification.stderr || verification.stdout);
     assert.equal(JSON.parse(fs.readFileSync(path.join(target, '.auto-development/verification/docs-smoke.json'), 'utf8')).checks[0].status, 'passed');
 

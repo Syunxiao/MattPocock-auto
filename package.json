@@ -1,6 +1,6 @@
 {
   "name": "auto-development-skills",
-  "version": "0.2.0-preview.2",
+  "version": "0.2.0-preview.3",
   "type": "module",
   "description": "The complete pinned Matt Pocock skills plus recoverable automatic development.",
   "scripts": {
@@ -13,6 +13,7 @@
     "test:all": "npm test && npm run test:python",
     "verify:system": "node workflow/runner/run-system-verification.mjs",
     "release:check": "node scripts/release-audit.mjs --check-release",
+    "package:portable": "node scripts/package-portable.mjs",
     "check:skills": "node scripts/check-skills.mjs",
     "check:generated": "node adapters/generate.mjs --check",
     "audit:source": "node scripts/release-audit.mjs --check-source",

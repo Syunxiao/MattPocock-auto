@@ -44,9 +44,10 @@ function main() {
   const manifest = fs.existsSync(path.join(target, manifestPath)) ? readJson(manifestPath, 'Installation manifest') : null;
   const installedLayout = Boolean(manifest && manifest.formatVersion === 1 && typeof manifest.files === 'object' && !Array.isArray(manifest.files) && manifest.files && typeof manifest.hosts === 'object');
   if (manifest && !installedLayout) errors.push('Installation manifest ownership format is invalid.');
+  const toolkitRoot = installedLayout ? path.join(target, '.auto-development/toolkit') : target;
   const required = ['workflow/core/workflow-coordinator.py','workflow/core/workflow-recovery.py','workflow/runner/verify.mjs','workflow/schemas/workflow-state.schema.json','skills/auto-development/SKILL.md','config/skills-registry.json','vendor/mattpocock-skills/LICENSE'];
-  const missingFiles = required.filter(file => !fs.existsSync(path.join(target, file)));
-  const sourceLayout = !missingFiles.length;
+  const missingFiles = required.filter(file => !fs.existsSync(path.join(toolkitRoot, file)));
+  const sourceLayout = !installedLayout && !missingFiles.length;
   if (missingFiles.length) errors.push(`Required files are missing: ${missingFiles.join(', ')}`);
   const modifiedFiles = [];
   if (installedLayout) for (const [relative, record] of Object.entries(manifest.files)) {
@@ -66,14 +67,14 @@ function main() {
     if (!settings || typeof settings !== 'object' || Array.isArray(settings) || (settings.hooks !== undefined && (!settings.hooks || typeof settings.hooks !== 'object' || Array.isArray(settings.hooks)))) { errors.push(`${label}/hooks must be JSON objects.`); hostConfigValid = false; }
   }
   let selected = [];
-  try { selected = catalog(target, manifest?.preset ?? 'full'); } catch (error) { errors.push(error.message); }
+  try { selected = catalog(toolkitRoot, manifest?.preset ?? 'full'); } catch (error) { errors.push(error.message); }
   for (const host of Object.keys(hosts).filter(host => hosts[host])) {
     for (const name of Object.keys(experts)) {
       const file = host === 'claude' ? `.claude/agents/${name}.md` : `.codex/agents/${name}.toml`;
       if (!fs.existsSync(path.join(target,file))) { errors.push(`${host} specialist is missing: ${name}`); hostConfigValid = false; }
       else if (host === 'codex' && !fs.readFileSync(path.join(target,file),'utf8').includes(`name = "${name}"`)) { errors.push(`Codex specialist TOML has an unexpected name: ${name}`); hostConfigValid = false; }
     }
-    for (const skill of catalog(target, manifest?.presets?.[host] ?? manifest?.preset ?? 'full')) {
+    for (const skill of catalog(toolkitRoot, manifest?.presets?.[host] ?? manifest?.preset ?? 'full')) {
       const file = `${host === 'claude' ? '.claude' : '.agents'}/skills/${skill.name}/SKILL.md`;
       if (!fs.existsSync(path.join(target,file))) { errors.push(`Skill entry is missing: ${file}`); hostConfigValid = false; }
     }
@@ -82,7 +83,7 @@ function main() {
   if (hosts.codex) warnings.push('In Codex, review project trust and use /hooks to trust .codex/hooks.json. Installed files do not establish native lifecycle support.');
   const native = {claude: executableVersion(['claude']), codex: executableVersion(['codex'])};
   const report = {ok:!errors.length,target,readOnly:true,runtime:{node:process.version,python,git},hosts,native,skillCount:selected.length,
-    checks:{sourceLayout,installedLayout,requiredFiles:!missingFiles.length,hostConfigValid},missingFiles,modifiedFiles,warnings,errors};
+    checks:{sourceLayout,installedLayout,toolkitRoot:installedLayout ? '.auto-development/toolkit' : '.',requiredFiles:!missingFiles.length,hostConfigValid},missingFiles,modifiedFiles,warnings,errors};
   console.log(JSON.stringify(report,null,2)); return report.ok ? 0 : 1;
 }
 try { process.exitCode = main(); } catch (error) { console.error(error.message); process.exitCode = 2; }

@@ -28,7 +28,7 @@ jobs:
       - name: Export, archive and hash candidate
         shell: bash
         run: |
-          node scripts/release-audit.mjs --export "$RUNNER_TEMP/auto-development"
+          node scripts/package-portable.mjs --export "$RUNNER_TEMP/auto-development"
           node scripts/smoke-distribution.mjs "$RUNNER_TEMP/auto-development"
           (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/auto-development.zip" auto-development)
           sha256sum auto-development.zip > SHA256SUMS

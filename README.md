@@ -6,7 +6,7 @@ The complete pinned [Matt Pocock skill library](https://github.com/mattpocock/sk
 
 ## First run
 
-[Download Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/auto-development.zip) · [SHA-256 checksums](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.2/SHA256SUMS) · [Five-minute start](docs/quickstart.md)
+[Download Preview ZIP](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.3/auto-development.zip) · [SHA-256 checksums](https://github.com/Syunxiao/MattPocock-auto/releases/download/v0.2.0-preview.3/SHA256SUMS) · [Five-minute start](docs/quickstart.md)
 
 Download the versioned `auto-development.zip` from [Releases](https://github.com/Syunxiao/MattPocock-auto/releases), extract everything, and run beside `package.json`:
 
@@ -43,6 +43,8 @@ node scripts/install.mjs --target ../my-project --host claude --preset standard
 ```
 
 Use `--host claude`, `codex`, or `both`. The installer protects unowned/customized skill files, preserves existing steering files with a managed block, merges Claude hooks without duplicates, and ignores runtime data in the target. Review conflicts instead of overwriting user edits. The project installer is the supported way to deploy the complete automatic workflow. Plugin-only installation is a skill-collection preview: it does not copy workflow/scripts into the target project, so auto-development still requires project installation. Avoid simultaneously enabling plugin and same-name copied skills; an existing original Matt plugin can also cause duplicates.
+
+Installed support files live under `.auto-development/toolkit/`; workflow, adapter, script, config, and vendor source folders are not added at the project root. Only the selected client's discovery files and required hook/steering configuration appear beside your project files.
 
 For a local CLI entry, `node scripts/cli.mjs install ...`, `doctor ...`, and `list` use the same tools. The package declares an `auto-development` executable; no npm registry publication is claimed by this repository.
 

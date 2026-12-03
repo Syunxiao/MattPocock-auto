@@ -59,7 +59,7 @@ test('preview is read-only and install is repeatable without duplicate hook entr
     assert.ok(fs.existsSync(path.join(target, '.claude/auto-development-hooks.fragment.json')));
     assert.ok(fs.existsSync(path.join(target, '.codex/auto-development-hooks.json')));
 
-    const protectedFile = path.join(target, 'skills/auto-development/SKILL.md');
+    const protectedFile = path.join(target, '.auto-development/toolkit/skills/auto-development/SKILL.md');
     const installedSkill = fs.readFileSync(protectedFile, 'utf8');
     fs.appendFileSync(protectedFile, '\nuser edit\n');
     const rejectedUpdate = run(installer, ['--target', target, '--host', 'both', '--update', '--json']);
@@ -74,12 +74,12 @@ test('preview is read-only and install is repeatable without duplicate hook entr
       const update = run(installer, ['--target', target, '--host', 'both', '--update', '--json']);
       assert.equal(update.status, 0, update.stderr);
       assert.match(JSON.parse(update.stdout).operation, /update/);
-      assert.match(fs.readFileSync(path.join(target, 'workflow/agents/responsibilities.md'), 'utf8'), /temporary update fixture/);
+      assert.match(fs.readFileSync(path.join(target, '.auto-development/toolkit/workflow/agents/responsibilities.md'), 'utf8'), /temporary update fixture/);
     } finally {
       fs.writeFileSync(updateSource, originalSource);
     }
 
-    const managed = path.join(target, 'skills/auto-development/SKILL.md');
+    const managed = path.join(target, '.auto-development/toolkit/skills/auto-development/SKILL.md');
     fs.appendFileSync(managed, '\nuser edit\n');
     const uninstall = run(installer, ['--target', target, '--uninstall', '--json']);
     assert.equal(uninstall.status, 0, uninstall.stderr);
@@ -97,7 +97,8 @@ test('installer rejects symlink escapes without writing outside the target', () 
   const target = tempRepo();
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'auto-development-outside-'));
   try {
-    fs.symlinkSync(outside, path.join(target, 'workflow'), 'junction');
+    fs.mkdirSync(path.join(target, '.auto-development'), {recursive:true});
+    fs.symlinkSync(outside, path.join(target, '.auto-development/toolkit'), 'junction');
     const result = run(installer, ['--target', target, '--host', 'both', '--json']);
     assert.notEqual(result.status, 0);
     assert.equal(fs.readdirSync(outside).length, 0);

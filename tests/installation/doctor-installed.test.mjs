@@ -25,7 +25,7 @@ test('doctor recognizes a clean project installed by the shipped installer', () 
     const report = JSON.parse(result.stdout);
     assert.equal(result.status, 0, JSON.stringify(report.errors));
     assert.equal(report.ok, true);
-    assert.equal(report.checks.sourceLayout, true);
+    assert.equal(report.checks.sourceLayout, false);
     assert.equal(report.checks.installedLayout, true);
   } finally {
     fs.rmSync(parent, { recursive: true, force: true });

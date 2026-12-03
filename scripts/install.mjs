@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { catalog, experts, expertContent, hostMetadata, walkFiles } from '../adapters/catalog.mjs';
 
 const SOURCE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = '0.2.0-preview.2';
+const VERSION = '0.2.0-preview.3';
 const MANIFEST = '.auto-development/install.json';
+const TOOLKIT = '.auto-development/toolkit';
 const HOSTS = ['claude', 'codex'];
 const DOCS = {
   claude: { path: 'CLAUDE.md', source: 'CLAUDE.md' },
@@ -57,13 +58,32 @@ function sourceFiles(relativePath) {
   });
 }
 
+function installedPath(relativePath) {
+  return `${TOOLKIT}/${relativePath}`;
+}
+
+function installedText(source, content, destination = '') {
+  const sourceLabel = typeof source === 'string' ? source : '';
+  const bytes = Buffer.isBuffer(content) ? content : fs.readFileSync(path.join(SOURCE_ROOT, source));
+  if (/\.(?:png|jpe?g|gif|woff2?|pdf|zip)$/i.test(sourceLabel) || bytes.includes(0)) return bytes;
+  let text = bytes.toString('utf8');
+  if (sourceLabel === 'skills/auto-development/SKILL.md' || sourceLabel.startsWith('workflow/') || ['AGENTS.md','CLAUDE.md','adapters/README.md'].includes(sourceLabel) || /\.agents\/agents\/.*\.md$|\.claude\/agents\/.*\.md$|\.codex\/agents\/.*\.toml$/.test(destination)) {
+    text = text.replace(/(?<![./\w-])(?:workflow|scripts|adapters|config|vendor|skills)\//g, `${TOOLKIT}/$&`);
+  }
+  if (sourceLabel === 'adapters/claude/hooks.fragment.json' || sourceLabel === 'adapters/codex/hooks.json') {
+    text = text.replaceAll('adapters/', `${TOOLKIT}/adapters/`);
+  }
+  return Buffer.from(text);
+}
+
 function managedSourceFiles(hosts, preset) {
   const selected = catalog(SOURCE_ROOT, preset);
   const files = new Map();
   for (const directory of ['workflow', 'skills', 'adapters', 'config', 'vendor'])
-    for (const file of sourceFiles(directory)) files.set(file, file);
+    for (const file of sourceFiles(directory)) files.set(installedPath(file), file);
   for (const file of ['setup.mjs', 'install.mjs', 'doctor.mjs', 'cli.mjs', 'check-skills.mjs', 'sync-upstream.mjs', 'migrate-runtime.mjs'])
-    files.set(`scripts/${file}`, `scripts/${file}`);
+    files.set(installedPath(`scripts/${file}`), `scripts/${file}`);
+  for (const file of sourceFiles('examples/quickstart')) files.set(installedPath(file), file);
   for (const skill of selected) for (const host of hosts) {
     const hostDirectory = host === 'claude' ? '.claude/skills' : '.agents/skills';
     for (const source of walkFiles(SOURCE_ROOT, skill.source))
@@ -135,7 +155,7 @@ function templateBlock(host) {
   if (startAt < 0 || endAt < startAt || source.indexOf(start, startAt + start.length) !== -1) {
     throw new Error(`Shared ${DOCS[host].source} template has invalid managed markers.`);
   }
-  return source.slice(startAt, endAt + end.length);
+  return installedText(DOCS[host].source, Buffer.from(source.slice(startAt, endAt + end.length))).toString('utf8');
 }
 
 function mergeDoc(existing, block, relativePath) {
@@ -212,11 +232,28 @@ function atomicWrite(file, content) {
   }
 }
 
+function pruneEmptyParents(root, directory) {
+  let cursor = directory;
+  while (cursor !== root && cursor.startsWith(root + path.sep)) {
+    try {
+      if (fs.readdirSync(cursor).length) break;
+      fs.rmdirSync(cursor);
+      cursor = path.dirname(cursor);
+    } catch (error) {
+      if (error.code === 'ENOENT') { cursor = path.dirname(cursor); continue; }
+      if (error.code === 'ENOTEMPTY' || error.code === 'EEXIST') break;
+      throw error;
+    }
+  }
+}
+
 function planInstall(root, hosts, manifest, preset) {
   const actions = [];
   const ownership = { ...(manifest?.files ?? {}) };
-  for (const [relativePath, sourcePath] of managedSourceFiles(hosts, preset)) {
-    const content = Buffer.isBuffer(sourcePath) ? sourcePath : fs.readFileSync(path.join(SOURCE_ROOT, sourcePath));
+  const managed = managedSourceFiles(hosts, preset);
+  const newPaths = new Set(managed.map(([relative]) => relative));
+  for (const [relativePath, sourcePath] of managed) {
+    const content = installedText(sourcePath, sourcePath, relativePath);
     const destination = targetPath(root, relativePath);
     assertNoSymlinkComponents(root, destination);
     const expectedHash = sha256(content);
@@ -232,6 +269,17 @@ function planInstall(root, hosts, manifest, preset) {
     }
     ownership[relativePath] = { sha256: expectedHash, created };
     actions.push({ path: relativePath, action: fs.existsSync(destination) && sha256(fs.readFileSync(destination)) === expectedHash ? 'unchanged' : 'write', content, destination });
+  }
+
+  // Migrate the previous layout only when the old installer still owns the exact bytes.
+  const legacyRoots = ['workflow/', 'skills/', 'adapters/', 'config/', 'vendor/', 'scripts/', 'examples/quickstart/'];
+  for (const [relativePath, record] of Object.entries(manifest?.files ?? {})) {
+    if (newPaths.has(relativePath) || !legacyRoots.some(prefix => relativePath.startsWith(prefix))) continue;
+    const destination = targetPath(root, relativePath);
+    assertNoSymlinkComponents(root, destination);
+    if (record.created && fs.existsSync(destination) && sha256(fs.readFileSync(destination)) === record.sha256)
+      actions.push({ path: relativePath, action: 'remove-legacy-layout', destination });
+    delete ownership[relativePath];
   }
 
   for (const host of hosts) {
@@ -265,10 +313,15 @@ function planInstall(root, hosts, manifest, preset) {
     const relativePath = host === 'claude' ? '.claude/settings.json' : '.codex/hooks.json';
     const destination = targetPath(root, relativePath);
     assertNoSymlinkComponents(root, destination);
-    const current = readFileIfPresent(destination);
-    const fragment = JSON.parse(fs.readFileSync(path.join(SOURCE_ROOT, host === 'claude' ? 'adapters/claude/hooks.fragment.json' : 'adapters/codex/hooks.json'), 'utf8'));
+    const original = readFileIfPresent(destination);
+    const source = host === 'claude' ? 'adapters/claude/hooks.fragment.json' : 'adapters/codex/hooks.json';
+    const fragment = JSON.parse(installedText(source, source).toString('utf8'));
+    const expected = new Set(Object.entries(fragment.hooks ?? {}).flatMap(([event, groups]) => groups.flatMap(group => (group.hooks ?? []).map(hook => JSON.stringify({event, matcher:group.matcher ?? null, command:hook.command, path:relativePath})))));
+    const oldOwned = (manifest?.ownedHooks ?? []).filter(hook => (hook.path ?? '.claude/settings.json') === relativePath);
+    const staleOwned = oldOwned.filter(hook => !expected.has(JSON.stringify({event:hook.event,matcher:hook.matcher ?? null,command:hook.command,path:relativePath})));
+    const current = staleOwned.length && original !== null ? removeClaudeHooks(original, relativePath, staleOwned) : original;
     const merged = mergeClaudeSettings(current, fragment, relativePath);
-    actions.push({ path: relativePath, action: merged.content === current ? 'unchanged' : 'merge-hooks', content: Buffer.from(merged.content), destination, kind: 'settings', created: manifest?.createdSettings?.[relativePath] ?? (current === null), addedHooks: merged.addedHooks });
+    actions.push({ path: relativePath, action: merged.content === original ? 'unchanged' : 'merge-hooks', content: Buffer.from(merged.content), destination, kind: 'settings', created: manifest?.createdSettings?.[relativePath] ?? (original === null), addedHooks: merged.addedHooks, removedHooks: staleOwned });
   }
 
   const nextManifest = {
@@ -288,7 +341,8 @@ function planInstall(root, hosts, manifest, preset) {
   for (const action of actions.filter(action => ['doc', 'ignore'].includes(action.kind))) nextManifest.docs[action.path] = { created: action.created, separator: action.separator };
   for (const action of actions.filter(action => action.kind === 'settings')) {
     nextManifest.createdSettings[action.path] = action.created;
-    nextManifest.ownedHooks = [...new Map([...nextManifest.ownedHooks, ...action.addedHooks.map(hook => ({...hook, path: action.path}))].map(owned => [JSON.stringify(owned),owned])).values()];
+    const removed = new Set(action.removedHooks.map(hook => JSON.stringify({...hook, path:hook.path ?? '.claude/settings.json'})));
+    nextManifest.ownedHooks = [...new Map([...nextManifest.ownedHooks.filter(hook => !removed.has(JSON.stringify({...hook, path:hook.path ?? '.claude/settings.json'}))), ...action.addedHooks.map(hook => ({...hook, path: action.path}))].map(owned => [JSON.stringify(owned),owned])).values()];
   }
   const manifestFile = targetPath(root, MANIFEST);
   assertNoSymlinkComponents(root, manifestFile);
@@ -301,7 +355,10 @@ function applyInstallPlan(root, plan) {
   for (const action of plan.actions) {
     if (action.action === 'unchanged') continue;
     assertNoSymlinkComponents(root, action.destination);
-    atomicWrite(action.destination, action.content);
+    if (action.action === 'remove-legacy-layout') {
+      try { fs.unlinkSync(action.destination); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+      pruneEmptyParents(root, path.dirname(action.destination));
+    } else atomicWrite(action.destination, action.content);
   }
 }
 
@@ -413,6 +470,7 @@ function applyUninstallPlan(root, actions) {
     assertNoSymlinkComponents(root, action.destination);
     if (action.action === 'remove' || action.action === 'remove-manifest') {
       try { fs.unlinkSync(action.destination); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+      pruneEmptyParents(root, path.dirname(action.destination));
     } else if (action.action === 'remove-managed-block' || action.action === 'remove-managed-hooks' || action.action === 'write-manifest') {
       atomicWrite(action.destination, action.content);
     }

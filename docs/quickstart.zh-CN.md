@@ -52,9 +52,9 @@ Agent 应先确认需求、规划任务，再实现、测试和审查；期间�
 node app.mjs World
 node app.mjs World --json
 node --test test/text.test.mjs acceptance/json.check.mjs
-node workflow/runner/verify.mjs --profile verification-profile.json --out .auto-development/verification/my-check.json
-python workflow/core/workflow-coordinator.py --status --json
-python workflow/core/workflow-coordinator.py --check-state --deep --json
+node .auto-development/toolkit/workflow/runner/verify.mjs --profile verification-profile.json --out .auto-development/verification/my-check.json
+python .auto-development/toolkit/workflow/core/workflow-coordinator.py --status --json
+python .auto-development/toolkit/workflow/core/workflow-coordinator.py --check-state --deep --json
 ```
 
 预期：原有文本保持不变；JSON 为 `{"message":"Hello, World!","name":"World"}`；5 项行为测试通过；验证器退出码为 0；协调器状态是 `completed`，深度检查通过。只看到客户端“完成”或进程退出码为 0，不能代替这些结果。

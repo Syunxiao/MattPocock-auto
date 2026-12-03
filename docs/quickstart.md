@@ -45,9 +45,9 @@ Review normal project trust, command permission and hook prompts in your client.
 node app.mjs World
 node app.mjs World --json
 node --test test/text.test.mjs acceptance/json.check.mjs
-node workflow/runner/verify.mjs --profile verification-profile.json --out .auto-development/verification/my-check.json
-python workflow/core/workflow-coordinator.py --status --json
-python workflow/core/workflow-coordinator.py --check-state --deep --json
+node .auto-development/toolkit/workflow/runner/verify.mjs --profile verification-profile.json --out .auto-development/verification/my-check.json
+python .auto-development/toolkit/workflow/core/workflow-coordinator.py --status --json
+python .auto-development/toolkit/workflow/core/workflow-coordinator.py --check-state --deep --json
 ```
 
 Expect unchanged text output, JSON `{"message":"Hello, World!","name":"World"}`, five passing behavior tests, verifier exit 0, coordinator status `completed`, and a passing deep consistency check. A client saying “done” or returning exit 0 is insufficient by itself.

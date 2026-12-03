@@ -46,7 +46,7 @@ test('interactive setup installs a usable practice project with honest red accep
   const json = invoke(['--test', 'acceptance/json.check.mjs']);
   assert.equal(json.status, 1, json.stdout + json.stderr);
   assert.match(json.stdout, /fail 2/);
-  const checked = invoke(['workflow/runner/verify.mjs', '--profile', 'verification-profile.json', '--out', '.auto-development/verification/before.json']);
+  const checked = invoke(['.auto-development/toolkit/workflow/runner/verify.mjs', '--profile', 'verification-profile.json', '--out', '.auto-development/verification/before.json']);
   assert.equal(checked.status, 1, checked.stdout + checked.stderr);
   const evidence = JSON.parse(fs.readFileSync(path.join(target, '.auto-development/verification/before.json'), 'utf8'));
   assert.deepEqual(evidence.checks.map(check => check.status), ['passed', 'failed']);
