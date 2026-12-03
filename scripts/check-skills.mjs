@@ -17,7 +17,7 @@ try {
     if (!expectedSource || skill.source !== expectedSource) throw new Error(`Noncanonical skill source: ${skill.name}`);
     if (sources.has(skill.source)) throw new Error(`Duplicate skill source: ${skill.source}`);
     sources.add(skill.source);
-    if (!['user','model'].includes(skill.invocation) || !['stable','experimental','unmaintained'].includes(skill.status) || !Array.isArray(skill.capabilities) || !Array.isArray(skill.hosts) || skill.hosts.some(x => !['claude','codex'].includes(x))) throw new Error(`Invalid registry metadata: ${skill.name}`);
+    if (!['user','model'].includes(skill.invocation) || !['stable','preview','experimental','unmaintained'].includes(skill.status) || !Array.isArray(skill.capabilities) || !Array.isArray(skill.hosts) || skill.hosts.some(x => !['claude','codex'].includes(x))) throw new Error(`Invalid registry metadata: ${skill.name}`);
     const directory = contained(root, skill.source);
     const text = await fs.readFile(path.join(directory, 'SKILL.md'), 'utf8');
     const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];

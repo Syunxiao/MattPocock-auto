@@ -19,6 +19,7 @@ jobs:
           python-version: '3.12'
       - name: Require source, policy, generation and history eligibility
         run: |
+          node -e "const p=require('./package.json');if(process.env.GITHUB_REF_NAME!=='v'+p.version)throw Error('Tag must match package version')"
           npm run check:skills
           npm run check:generated
           npm test
@@ -28,6 +29,7 @@ jobs:
         shell: bash
         run: |
           node scripts/release-audit.mjs --export "$RUNNER_TEMP/auto-development"
+          node scripts/smoke-distribution.mjs "$RUNNER_TEMP/auto-development"
           (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/auto-development.zip" auto-development)
           sha256sum auto-development.zip > SHA256SUMS
       - name: Upload release assets

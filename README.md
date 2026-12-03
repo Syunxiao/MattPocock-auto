@@ -4,6 +4,22 @@ The complete pinned [Matt Pocock skill library](https://github.com/mattpocock/sk
 
 [中文说明](README.zh-CN.md) · [All 41 skills](docs/commands.md) · [Host evidence](docs/host-smoke-matrix.md)
 
+## First run
+
+Download the versioned `auto-development.zip` from [Releases](https://github.com/Syunxiao/MattPocock-auto/releases), extract everything, and run beside `package.json`:
+
+```sh
+node scripts/cli.mjs setup --lang en
+```
+
+Setup checks tools, asks for the target directory and client, previews changes, and prints the next steps. It recommends standard; full still includes all 41 skills. To try an isolated coding task first:
+
+```sh
+node scripts/cli.mjs setup --demo --lang en
+```
+
+Follow the [five-minute start](docs/quickstart.md) through failing JSON acceptance, implementation, passing tests and independent review. Prepare Node.js 20+, Python 3.10+, Git and a signed-in Claude Code or Codex client. Setup changes no global permissions; review normal project trust, command permissions and hook trust in your client.
+
 ## Install in an existing or new project
 
 Requirements for automatic development: Node.js **20+**, Python **3.10+**, Git and a trusted coding-agent session that permits the project Node/Python/Git commands and expert execution. The template has no npm runtime dependencies. Individual upstream skills may additionally require Bash, a tracker CLI, Claude CLI or project-specific tooling; see the catalog.
@@ -112,4 +128,4 @@ Updating upstream requires an explicit reviewed commit. This repository includes
 
 [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) record contribution and redistribution requirements, including the upstream license and nested credits. Original skill source and substantial resources are redistributed here under their notices.
 
-The current source audit and a fresh allowlisted export are separate from this repository's older Git history. Prior private/configuration and secret-like history candidates still restrict publishing that history. Create a new public repository from an audited export; do not copy `.git`, runtime data or local backups. Releases are previews until native host full-flow and recovery records justify stronger claims.
+The public repository uses a fresh Git history. Release checks audit both current source and that history; local runtime records and backups are excluded. Releases remain previews until native host full-flow and recovery records justify stronger claims. See the host evidence for the actual support boundary.

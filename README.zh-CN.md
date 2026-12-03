@@ -4,11 +4,29 @@
 
 [English](README.md) · [全部 41 个技能](docs/commands.md) · [宿主验证记录](docs/host-smoke-matrix.md)
 
+## 第一次使用
+
+从 [Releases](https://github.com/Syunxiao/MattPocock-auto/releases) 下载版本对应的 `auto-development.zip`，完整解压，在包含 `package.json` 的目录执行：
+
+```sh
+node scripts/cli.mjs setup --lang zh
+```
+
+引导会检查环境，让你选择目标目录、实际使用的客户端和技能集合，再预览安装内容。默认推荐 standard；full 仍保留全部 41 个技能。安装完成后会给出进入项目和调用技能的步骤。
+
+想先试一遍功能改造：
+
+```sh
+node scripts/cli.mjs setup --demo --lang zh
+```
+
+按 [五分钟上手](docs/quickstart.zh-CN.md)创建独立练习目录，体验“JSON 验收失败 → Agent 实现 → 测试通过 → 独立审查”。准备环境需要 Node.js 20+、Python 3.10+、Git，以及已登录的 Claude Code 或 Codex。安装器不会修改全局权限；客户端的正常项目信任、命令权限和 hooks 信任仍需检查。
+
 ## 安装到新项目或已有项目
 
 自动开发要求 Node.js **20+**、Python **3.10+**、Git，以及允许执行项目 Node/Python/Git 命令和专家任务的可信编码 Agent 会话。模板没有 npm 运行时依赖。个别上游技能还需要 Bash、tracker CLI、Claude CLI 或目标项目工具，详见命令清单。
 
-下载并完整解压 Release ZIP，在解压目录执行：
+需要非交互安装时，在完整解压目录执行：
 
 源码预览位于 [Syunxiao/MattPocock-auto](https://github.com/Syunxiao/MattPocock-auto)。可以使用 **Code → Download ZIP** 下载，或克隆仓库；正式生成版本后，发行附件会出现在 Releases 页面。
 
@@ -114,4 +132,4 @@ node adapters/generate.mjs --check
 
 [贡献指南](CONTRIBUTING.md)、[许可证](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md)保留来源和再分发要求，包括上游许可及嵌套 credits。当前已再分发上游技能原文件和资源。
 
-当前源码和独立白名单导出，与原仓库旧 Git 历史分别审计。历史私有配置及 secret-like 候选仍限制直接公开原历史。应从审核后的导出建立新公开仓库，不复制 .git、运行记录或本机备份。原生宿主完整流程与恢复实测充分前，版本保持 preview。
+公开仓库已采用新的 Git 历史，发布检查分别审计当前源码与现有历史；本机运行记录和备份不进入发行包。原生宿主完整流程与恢复实测充分前，版本保持 preview，支持范围以宿主验证记录为准。

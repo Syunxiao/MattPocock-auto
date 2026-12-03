@@ -634,7 +634,7 @@
       "name": "auto-development",
       "source": "skills/auto-development",
       "category": "automation",
-      "status": "stable",
+      "status": "preview",
       "invocation": "user",
       "hosts": [
         "claude",

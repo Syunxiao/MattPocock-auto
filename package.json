@@ -1,9 +1,10 @@
 {
   "name": "auto-development-skills",
-  "version": "0.2.0-preview.1",
+  "version": "0.2.0-preview.2",
   "type": "module",
   "description": "The complete pinned Matt Pocock skills plus recoverable automatic development.",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "doctor": "node scripts/doctor.mjs --target .",
     "install:workflow": "node scripts/install.mjs",
     "generate:hosts": "node adapters/generate.mjs",
@@ -40,6 +41,8 @@
     "workflow/",
     "adapters/",
     "scripts/",
+    "examples/",
+    "docs/",
     "README.md",
     "README.zh-CN.md",
     "AGENTS.md",

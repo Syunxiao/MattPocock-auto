@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "checks": [
+    {"id": "text-compatibility", "name": "Text compatibility", "program": "node", "args": ["--test", "test/text.test.mjs"]},
+    {"id": "json-acceptance", "name": "JSON output acceptance", "program": "node", "args": ["--test", "acceptance/json.check.mjs"]}
+  ]
+}

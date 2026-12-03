@@ -60,10 +60,10 @@ function main() {
   if (modifiedFiles.length) warnings.push('Some managed files have local edits; updates preserve these files.');
   const hosts = manifest?.hosts ?? {claude: fs.existsSync(path.join(target,'.claude/skills/auto-development/SKILL.md')),codex:fs.existsSync(path.join(target,'.agents/skills/auto-development/SKILL.md'))};
   let hostConfigValid = true;
-  const settingsPath = '.claude/settings.json';
-  if (fs.existsSync(path.join(target, settingsPath))) {
-    const settings = readJson(settingsPath, 'Claude settings');
-    if (!settings || typeof settings !== 'object' || Array.isArray(settings) || (settings.hooks !== undefined && (!settings.hooks || typeof settings.hooks !== 'object' || Array.isArray(settings.hooks)))) { errors.push('Claude settings/hooks must be JSON objects.'); hostConfigValid = false; }
+  for (const [settingsPath, label] of [['.claude/settings.json', 'Claude settings'], ['.codex/hooks.json', 'Codex hooks']]) {
+    if (!fs.existsSync(path.join(target, settingsPath))) continue;
+    const settings = readJson(settingsPath, label);
+    if (!settings || typeof settings !== 'object' || Array.isArray(settings) || (settings.hooks !== undefined && (!settings.hooks || typeof settings.hooks !== 'object' || Array.isArray(settings.hooks)))) { errors.push(`${label}/hooks must be JSON objects.`); hostConfigValid = false; }
   }
   let selected = [];
   try { selected = catalog(target, manifest?.preset ?? 'full'); } catch (error) { errors.push(error.message); }
@@ -79,6 +79,7 @@ function main() {
     }
   }
   if (!fs.existsSync(path.join(target,'verification-profile.json'))) warnings.push('Configure verification-profile.json with this target project\'s real commands before starting automatic development.');
+  if (hosts.codex) warnings.push('In Codex, review project trust and use /hooks to trust .codex/hooks.json. Installed files do not establish native lifecycle support.');
   const native = {claude: executableVersion(['claude']), codex: executableVersion(['codex'])};
   const report = {ok:!errors.length,target,readOnly:true,runtime:{node:process.version,python,git},hosts,native,skillCount:selected.length,
     checks:{sourceLayout,installedLayout,requiredFiles:!missingFiles.length,hostConfigValid},missingFiles,modifiedFiles,warnings,errors};

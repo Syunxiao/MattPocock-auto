@@ -11,7 +11,7 @@ const read = (relative) => fs.readFileSync(path.join(repo, relative), 'utf8');
 const run = (script, args, cwd = repo) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
 
 test('English and Chinese quick starts expose the same executable tool commands', () => {
-  const commands = text => [...new Set([...text.matchAll(/^((?:node|python) [^\r\n]+)$/gm)].map(match => match[1]))].sort();
+  const commands = text => [...new Set([...text.matchAll(/^((?:node|python) [^\r\n]+)$/gm)].map(match => match[1].replace(/--lang (?:en|zh)\b/g, '--lang LANGUAGE')))].sort();
   const english=commands(read('README.md')),chinese=commands(read('README.zh-CN.md'));
   assert.ok((read('README.zh-CN.md').match(/[\u3400-\u9fff]/g) ?? []).length > 100, 'Chinese documentation must contain real Unicode text');
   assert.ok(english.length > 10);

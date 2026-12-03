@@ -1,0 +1,9 @@
+{
+  "name": "auto-development-practice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/text.test.mjs",
+    "test:acceptance": "node --test acceptance/json.check.mjs"
+  }
+}

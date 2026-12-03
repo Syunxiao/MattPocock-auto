@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { catalog, experts, expertContent, hostMetadata, walkFiles } from '../adapters/catalog.mjs';
 
 const SOURCE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = '0.2.0-preview.1';
+const VERSION = '0.2.0-preview.2';
 const MANIFEST = '.auto-development/install.json';
 const HOSTS = ['claude', 'codex'];
 const DOCS = {
@@ -62,7 +62,7 @@ function managedSourceFiles(hosts, preset) {
   const files = new Map();
   for (const directory of ['workflow', 'skills', 'adapters', 'config', 'vendor'])
     for (const file of sourceFiles(directory)) files.set(file, file);
-  for (const file of ['install.mjs', 'doctor.mjs', 'cli.mjs', 'check-skills.mjs', 'sync-upstream.mjs', 'migrate-runtime.mjs'])
+  for (const file of ['setup.mjs', 'install.mjs', 'doctor.mjs', 'cli.mjs', 'check-skills.mjs', 'sync-upstream.mjs', 'migrate-runtime.mjs'])
     files.set(`scripts/${file}`, `scripts/${file}`);
   for (const skill of selected) for (const host of hosts) {
     const hostDirectory = host === 'claude' ? '.claude/skills' : '.agents/skills';
@@ -261,12 +261,12 @@ function planInstall(root, hosts, manifest, preset) {
       separator: manifest?.docs?.['.gitignore']?.separator ?? separator});
   }
 
-  if (hosts.includes('claude')) {
-    const relativePath = '.claude/settings.json';
+  for (const host of hosts) {
+    const relativePath = host === 'claude' ? '.claude/settings.json' : '.codex/hooks.json';
     const destination = targetPath(root, relativePath);
     assertNoSymlinkComponents(root, destination);
     const current = readFileIfPresent(destination);
-    const fragment = JSON.parse(fs.readFileSync(path.join(SOURCE_ROOT, 'adapters/claude/hooks.fragment.json'), 'utf8'));
+    const fragment = JSON.parse(fs.readFileSync(path.join(SOURCE_ROOT, host === 'claude' ? 'adapters/claude/hooks.fragment.json' : 'adapters/codex/hooks.json'), 'utf8'));
     const merged = mergeClaudeSettings(current, fragment, relativePath);
     actions.push({ path: relativePath, action: merged.content === current ? 'unchanged' : 'merge-hooks', content: Buffer.from(merged.content), destination, kind: 'settings', created: manifest?.createdSettings?.[relativePath] ?? (current === null), addedHooks: merged.addedHooks });
   }
@@ -288,7 +288,7 @@ function planInstall(root, hosts, manifest, preset) {
   for (const action of actions.filter(action => ['doc', 'ignore'].includes(action.kind))) nextManifest.docs[action.path] = { created: action.created, separator: action.separator };
   for (const action of actions.filter(action => action.kind === 'settings')) {
     nextManifest.createdSettings[action.path] = action.created;
-    nextManifest.ownedHooks = [...new Map([...nextManifest.ownedHooks, ...action.addedHooks].map(owned => [JSON.stringify(owned),owned])).values()];
+    nextManifest.ownedHooks = [...new Map([...nextManifest.ownedHooks, ...action.addedHooks.map(hook => ({...hook, path: action.path}))].map(owned => [JSON.stringify(owned),owned])).values()];
   }
   const manifestFile = targetPath(root, MANIFEST);
   assertNoSymlinkComponents(root, manifestFile);
@@ -359,13 +359,13 @@ function planUninstall(root, manifest, hosts) {
     else actions.push({ path: doc.path, action: 'remove-managed-block', destination, content: Buffer.from(cleaned) });
   }
 
-  if (hosts.includes('claude')) {
-    const relativePath = '.claude/settings.json';
+  for (const host of hosts) {
+    const relativePath = host === 'claude' ? '.claude/settings.json' : '.codex/hooks.json';
     const destination = targetPath(root, relativePath);
     assertNoSymlinkComponents(root, destination);
     const existing = readFileIfPresent(destination);
     if (existing !== null) {
-      const cleaned = removeClaudeHooks(existing, relativePath, manifest.ownedHooks ?? []);
+      const cleaned = removeClaudeHooks(existing, relativePath, (manifest.ownedHooks ?? []).filter(hook => (hook.path ?? '.claude/settings.json') === relativePath));
       if (cleaned !== existing) {
         const created = manifest.createdSettings?.[relativePath] ?? false;
         if (created && JSON.stringify(JSON.parse(cleaned)) === '{}') actions.push({ path: relativePath, action: 'remove', destination });
@@ -402,7 +402,8 @@ function planUninstall(root, manifest, hosts) {
       return true;
     }));
     const presets = Object.fromEntries(Object.entries(manifest.presets ?? {}).filter(([host]) => keepHosts[host]));
-    actions.push({path:MANIFEST,action:'write-manifest',destination:targetPath(root,MANIFEST),content:Buffer.from(`${JSON.stringify({...manifest,hosts:keepHosts,presets,files,ownedHooks:keepHosts.claude ? manifest.ownedHooks ?? [] : [],updatedAt:new Date().toISOString()},null,2)}\n`)});
+    const ownedHooks = (manifest.ownedHooks ?? []).filter(hook => keepHosts[(hook.path ?? '.claude/settings.json').startsWith('.claude/') ? 'claude' : 'codex']);
+    actions.push({path:MANIFEST,action:'write-manifest',destination:targetPath(root,MANIFEST),content:Buffer.from(`${JSON.stringify({...manifest,hosts:keepHosts,presets,files,ownedHooks,updatedAt:new Date().toISOString()},null,2)}\n`)});
   }
   return actions;
 }

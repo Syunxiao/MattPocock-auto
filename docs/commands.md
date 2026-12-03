@@ -44,7 +44,7 @@ Pinned source: `mattpocock/skills` commit `fe3b143d813e0d9f0b22531e4e4c5f239745d
 | `to-questionnaire` | productivity | stable | user |  |
 | `wait-what` | productivity | stable | user |  |
 | `writing-for-agents` | productivity | stable | model |  |
-| `auto-development` | automation | stable | user | node, python, git |
+| `auto-development` | automation | preview | user | node, python, git |
 
 `user` means explicit invocation only; `model` means both the user and model may invoke it. Follow the host skill picker/trigger syntax. Model-invoked skills are not extra automatic top-level workflows.
 
