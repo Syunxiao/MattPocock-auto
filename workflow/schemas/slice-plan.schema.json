@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/slice-plan.schema.json",
+  "title": "AZ Coding v4 Vertical Slice Plan",
+  "type": "object",
+  "required": [
+    "version",
+    "workflowId",
+    "requirementHash",
+    "slices",
+    "systemFlows"
+  ],
+  "$defs": {
+    "coreFlow": {
+      "type": "object",
+      "required": [
+        "id",
+        "acIds",
+        "seamId",
+        "entryPoint",
+        "verificationCommand",
+        "observableAssertions"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^CORE-[A-Z0-9-]+$" },
+        "acIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "seamId": { "type": "string", "pattern": "^SEAM-[A-Z0-9-]+$" },
+        "entryPoint": { "type": "string", "minLength": 1 },
+        "input": { "type": "string", "minLength": 1 },
+        "verificationCommand": { "type": "string", "minLength": 1 },
+        "observableAssertions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "mode": { "enum": ["real"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "version": { "const": "1.2" },
+    "workflowId": { "type": "string", "minLength": 1 },
+    "requirementHash": { "type": "string", "minLength": 1 },
+    "systemFlows": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ownerSliceId",
+          "acIds",
+          "testFile",
+          "checkId",
+          "observableAssertions"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^SYSTEM-[A-Z0-9-]+$" },
+          "ownerSliceId": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" },
+          "acIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "testFile": { "type": "string", "minLength": 1 },
+          "checkId": { "type": "string", "minLength": 1 },
+          "observableAssertions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "slices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "priority",
+          "acIds",
+          "userOutcome",
+          "blockedBy",
+          "tddRequired",
+          "implementationScope",
+          "testSeams",
+          "contextFile",
+          "coreFlows"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+          "acIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "userOutcome": { "type": "string", "minLength": 1 },
+          "blockedBy": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" }
+          },
+          "primaryOutcome": { "type": "string", "minLength": 1 },
+          "splitRationale": { "type": "string", "minLength": 1 },
+          "scopeNotes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "deferredItems": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "validationStrategy": { "type": "string", "minLength": 1 },
+          "uncertaintyNotes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "contextFile": { "type": "string", "minLength": 1 },
+          "coreFlows": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/coreFlow" }
+          },
+          "riskFlags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "tddRequired": {
+            "type": "boolean",
+            "default": false,
+            "description": "Opt into a red/green tracer for defects or complex logic; priority alone does not require TDD."
+          },
+          "changeIntent": {
+            "enum": ["behavior_change", "behavior_preserving"],
+            "default": "behavior_change",
+            "description": "Defaults to behavior_change. Use behavior_preserving only when observable behavior must remain unchanged and characterization evidence is available."
+          },
+          "implementationScope": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          },
+          "testSeams": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind",
+                "entryPoint",
+                "observableBehavior",
+                "realDependencies",
+                "replaceableDependencies",
+                "testFiles"
+              ],
+              "properties": {
+                "id": { "type": "string", "pattern": "^SEAM-[A-Z0-9-]+$" },
+                "kind": {
+                  "enum": [
+                    "unit",
+                    "http-integration",
+                    "contract",
+                    "cli"
+                  ]
+                },
+                "entryPoint": { "type": "string", "minLength": 1 },
+                "observableBehavior": { "type": "string", "minLength": 1 },
+                "realDependencies": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "replaceableDependencies": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "testFiles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "For tddRequired slices, every test file is owned by exactly one Slice. Cross-Slice checks belong in QualityGate systemFlows.",
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

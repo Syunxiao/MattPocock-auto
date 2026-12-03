@@ -1,0 +1,39 @@
+{
+  "description": "Codex-specific lifecycle observations for the shared auto-development dispatch protocol.",
+  "hooks": {
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node adapters/codex/adapter.mjs --state .auto-development/adapter-state/codex.json --host-hook-output",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node adapters/codex/adapter.mjs --state .auto-development/adapter-state/codex.json --host-hook-output",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node adapters/codex/adapter.mjs --state .auto-development/adapter-state/codex.json --host-hook-output",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

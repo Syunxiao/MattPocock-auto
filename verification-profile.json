@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "node-tests",
+      "name": "Node test suite",
+      "program": "node",
+      "args": ["--test"]
+    },
+    {
+      "id": "python-core-tests",
+      "name": "Python core tests",
+      "program": "python",
+      "args": ["-m", "unittest", "discover", "-s", "tests/core", "-p", "test_*.py"]
+    }
+  ]
+}

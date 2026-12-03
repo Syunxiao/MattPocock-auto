@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/workflow-state.schema.json",
+  "title": "AZ Coding v4 Workflow State",
+  "type": "object",
+  "required": [
+    "version",
+    "workflowId",
+    "planDir",
+    "status",
+    "orchestrator",
+    "interactionMode",
+    "currentStage",
+    "activeDispatch",
+    "requirement",
+    "stages",
+    "events"
+  ],
+  "properties": {
+    "version": { "const": "4" },
+    "workflowMode": { "enum": ["vertical-slices"] },
+    "workflowId": { "type": "string", "minLength": 1 },
+    "planDir": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["clarifying", "ready", "running", "blocked", "completed", "cancelled"]
+    },
+    "orchestrator": { "const": "main-agent" },
+    "interactionMode": { "enum": ["main-mediated-clarify", "none"] },
+    "currentStage": {
+      "type": ["string", "null"],
+      "enum": ["SlicePlanning", "SliceExecution", "QualityGate", null]
+    },
+    "activeDispatch": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["stage", "agent", "attempt", "resultFile", "startedAt"],
+          "properties": {
+            "stage": { "type": "string", "minLength": 1 },
+            "agent": { "type": "string", "minLength": 1 },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "resultFile": { "type": "string", "minLength": 1 },
+            "planChangesFile": { "type": "string" },
+            "planSchemaVersion": { "const": "1.2" },
+            "planSchemaFile": { "type": "string" },
+            "planChangesSchemaFile": { "type": "string" },
+            "planningBaselineFile": { "type": ["string", "null"] },
+            "planningCheckCommand": { "type": "string" },
+            "verificationPlan": { "type": "object" },
+            "evidenceFile": { "type": "string" },
+            "verificationProfileFile": { "type": "string" },
+            "resultSchemaFile": { "type": "string" },
+            "resultExampleFile": { "type": "string" },
+            "resultHandoffCommand": { "type": "string" },
+            "reportFile": { "type": "string" },
+            "reviewScope": { "type": "object" },
+            "startedAt": { "type": "string", "minLength": 1 },
+            "sliceId": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" },
+            "contextFile": { "type": "string", "minLength": 1 },
+            "coreFlowIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "sourceBaseline": { "type": "object" },
+            "reworkInputs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["findingIds", "findings", "evidence", "commands"],
+                "properties": {
+                  "failedStage": { "type": ["string", "null"] },
+                  "sourceResultFile": { "type": ["string", "null"] },
+                  "findingIds": { "type": "array", "items": { "type": "string" } },
+                  "findings": { "type": "array", "items": { "type": "object" } },
+                  "evidence": { "type": "array", "items": { "type": "string" } },
+                  "commands": { "type": "array", "items": { "type": "string" } }
+                },
+                "additionalProperties": false
+              }
+            },
+            "executionGeneration": { "type": "integer", "minimum": 1 },
+            "previousAgentIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "executionState": { "enum": ["pending", "exited", "alive"] }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "startTime": { "type": "string" },
+    "lastUpdate": { "type": "string" },
+    "endTime": { "type": ["string", "null"] },
+    "requirement": {
+      "type": "object",
+      "required": ["status", "clarifyRounds", "historyFile", "version", "hash"],
+      "properties": {
+        "status": { "enum": ["draft", "ready"] },
+        "clarifyRounds": { "type": "integer", "minimum": 0 },
+        "historyFile": { "type": "string", "minLength": 1 },
+        "version": { "type": ["string", "null"] },
+        "hash": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "slicePlanFile": { "type": ["string", "null"] },
+    "slicePlanVersion": { "const": "1.2" },
+    "activeSliceId": { "type": ["string", "null"] },
+    "replanSnapshotFile": { "type": ["string", "null"] },
+    "pendingRegressionSliceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" }
+    },
+    "slices": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "priority",
+          "acIds",
+          "tddRequired",
+          "blockedBy",
+          "attempts",
+          "cycleAttempts",
+          "riskFlags"
+        ],
+        "properties": {
+          "status": {
+            "enum": ["pending", "ready", "running", "passed", "failed", "blocked"]
+          },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+          "acIds": { "type": "array", "items": { "type": "string" } },
+          "tddRequired": { "type": "boolean" },
+          "blockedBy": { "type": "array", "items": { "type": "string" } },
+          "planVersion": { "const": "1.2" },
+          "contextFile": { "type": ["string", "null"] },
+          "coreFlowIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "riskFlags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "sourceBaseline": { "type": ["object", "null"] },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "cycleAttempts": { "type": "integer", "minimum": 0 },
+          "startedAt": { "type": ["string", "null"] },
+          "completedAt": { "type": ["string", "null"] },
+          "resultFile": { "type": ["string", "null"] },
+          "expectedResultFile": { "type": ["string", "null"] },
+          "durationMinutes": { "type": ["number", "null"], "minimum": 0 },
+          "error": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stages": {
+      "type": "object",
+      "required": ["SlicePlanning", "SliceExecution", "QualityGate"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "attempts", "cycleAttempts"],
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "ready",
+              "running",
+              "passed",
+              "failed",
+              "blocked",
+              "skipped"
+            ]
+          },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "cycleAttempts": { "type": "integer", "minimum": 0 },
+          "startedAt": { "type": ["string", "null"] },
+          "completedAt": { "type": ["string", "null"] },
+          "resultFile": { "type": ["string", "null"] },
+          "expectedResultFile": { "type": ["string", "null"] },
+          "error": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blockers": { "type": "array", "items": { "type": "object" } },
+    "reworkCycles": { "type": "integer", "minimum": 0 },
+    "events": { "type": "array", "items": { "type": "object" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "version": { "const": "4" } } },
+      "then": {
+        "required": [
+          "workflowMode",
+          "slicePlanFile",
+          "slicePlanVersion",
+          "activeSliceId",
+          "replanSnapshotFile",
+          "pendingRegressionSliceIds",
+          "slices"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/acceptance-matrix.schema.json",
+  "title": "Acceptance Evidence Matrix",
+  "type": "object",
+  "required": ["requirementVersion", "items"],
+  "properties": {
+    "requirementVersion": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["acceptanceCriterion", "plannedEvidence"],
+        "properties": {
+          "acceptanceCriterion": { "type": "string", "minLength": 1 },
+          "plannedEvidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "actualEvidence": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["planned", "passed", "failed", "blocked"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

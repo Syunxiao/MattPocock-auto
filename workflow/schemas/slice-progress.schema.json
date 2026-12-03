@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/slice-progress.schema.json",
+  "title": "AZ Coding v4 Slice Progress",
+  "type": "object",
+  "required": [
+    "version",
+    "workflowId",
+    "requirementHash",
+    "sliceId",
+    "attempt",
+    "status",
+    "phase",
+    "completedItems",
+    "remainingItems",
+    "changedFiles",
+    "completedVerificationIds",
+    "failedChecks",
+    "evidenceFiles",
+    "knownIssues",
+    "updatedAt"
+  ],
+  "properties": {
+    "version": { "const": "1.0" },
+    "workflowId": { "type": "string", "minLength": 1 },
+    "requirementHash": { "type": "string", "minLength": 1 },
+    "sliceId": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["draft", "continuation_required"] },
+    "phase": { "type": "string", "minLength": 1 },
+    "completedItems": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "remainingItems": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "changedFiles": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "completedVerificationIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "failedChecks": { "type": "array", "items": { "type": "object" } },
+    "evidenceFiles": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "knownIssues": { "type": "array", "items": { "type": "object" } },
+    "updatedAt": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

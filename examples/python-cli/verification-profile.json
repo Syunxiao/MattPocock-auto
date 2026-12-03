@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "requiredCoverage": ["python-cli-smoke"],
+  "checks": [
+    { "id": "python-smoke", "name": "Python CLI smoke", "program": "python", "args": ["examples/python-cli/main.py", "check"], "inputs": ["examples/python-cli/main.py"], "covers": ["python-cli-smoke"] },
+    { "id": "optional-docs", "name": "Optional generated docs check", "program": "python", "args": ["-c", "raise SystemExit(0)"], "required": false, "inputs": ["examples/python-cli/generated/API.md"] }
+  ]
+}

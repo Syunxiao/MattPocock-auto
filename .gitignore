@@ -1,0 +1,25 @@
+# Dependencies and local runtime data
+node_modules/
+.auto-development/
+
+# Local credentials and private host settings
+.env
+.env.*
+!.env.example
+.npmrc
+/mcp.json
+/.claude/settings.json
+/.claude/settings.local.json
+/.claude/mcp.json
+/.codex/config.toml
+/.vscode/
+/.idea/
+
+# Generated test and Python artifacts
+coverage/
+test-results/
+__pycache__/
+*.pyc
+*.log
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,5 @@
+interface:
+  display_name: "software-factory"
+  short_description: "Experimental upstream skill with explicit invocation"
+policy:
+  allow_implicit_invocation: false

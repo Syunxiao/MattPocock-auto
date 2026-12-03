@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-development.invalid/workflow/schemas/verification-evidence.schema.json",
+  "title": "Verification run evidence",
+  "type": "object",
+  "required": ["version", "executionState", "profile", "checks", "requiredCoverage", "sourceSnapshot"],
+  "properties": {
+    "version": { "const": 1 },
+    "executionState": { "const": "completed" },
+    "profile": { "type": "object", "required": ["path", "sha256"] },
+    "checks": { "type": "array", "items": { "type": "object", "required": ["id", "program", "args", "status", "exitCode", "stdout", "stderr"] } },
+    "requiredCoverage": { "type": "array", "items": { "type": "object", "required": ["id", "status"] } },
+    "sourceSnapshot": { "type": "object", "required": ["before", "after", "beforeSha256", "afterSha256", "unchanged"] }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-development.invalid/workflow/schemas/verification-profile.schema.json",
+  "title": "Stack-independent verification profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "checks"],
+  "properties": {
+    "version": { "const": 1 },
+    "requiredCoverage": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+  },
+  "$defs": {
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "program", "args"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "program": { "type": "string", "minLength": 1 },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "required": { "type": "boolean", "default": true },
+        "inputs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "covers": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "timeoutMs": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

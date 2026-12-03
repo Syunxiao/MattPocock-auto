@@ -1,0 +1,31 @@
+{
+  "workflowId": "<activeDispatch.workflowId>",
+  "requirementHash": "<activeDispatch.requirementHash>",
+  "sliceId": "<activeDispatch.sliceId>",
+  "agent": "<activeDispatch.agent>",
+  "attempt": 1,
+  "status": "passed",
+  "summary": "<describe the delivered Slice outcome>",
+  "acIds": ["<planned AC id>"],
+  "artifacts": [{"path": "<repository-relative file>"}],
+  "verificationEvidence": [{
+    "id": "<planned coreFlowId>",
+    "acIds": ["<planned AC id>"],
+    "seamId": "<planned seamId>",
+    "mode": "verification",
+    "status": "passed",
+    "command": "<copy planned verificationCommand>",
+    "exitCode": 0,
+    "evidence": "<capture-core-flow.py output path>"
+  }],
+  "localChecks": [{
+    "name": "lint",
+    "status": "not_applicable",
+    "command": null,
+    "exitCode": null,
+    "files": [],
+    "evidence": "<capture-slice-checks.py output path>"
+  }],
+  "findings": [],
+  "nextAction": "continue"
+}

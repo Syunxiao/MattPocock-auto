@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/blocker-resolution.schema.json",
+  "title": "AZ Coding external blocker resolution",
+  "type": "object",
+  "required": ["stage", "sliceId", "attempt", "blockerToken", "decision", "originalResponse"],
+  "properties": {
+    "stage": { "type": "string", "minLength": 1 },
+    "sliceId": { "type": ["string", "null"] },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "blockerToken": { "type": "string", "minLength": 1 },
+    "decision": { "const": "resolved" },
+    "originalResponse": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

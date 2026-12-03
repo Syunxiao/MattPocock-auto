@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/test-evidence.schema.json",
+  "title": "AZ Coding v4 Executed Test Evidence",
+  "type": "object",
+  "required": [
+    "workflowId",
+    "requirementHash",
+    "sliceId",
+    "acceptanceCriterion",
+    "seamId",
+    "phase",
+    "testName",
+    "command",
+    "startedAt",
+    "endedAt",
+    "exitCode",
+    "outputFile",
+    "testFile",
+    "testFileSha256"
+  ],
+  "properties": {
+    "workflowId": { "type": "string", "minLength": 1 },
+    "requirementHash": { "type": "string", "minLength": 1 },
+    "sliceId": { "type": "string", "pattern": "^SLICE-[0-9]{3}$" },
+    "acceptanceCriterion": { "type": "string", "minLength": 1 },
+    "seamId": { "type": "string", "pattern": "^SEAM-[A-Z0-9-]+$" },
+    "phase": { "enum": ["red", "green", "characterization-before", "characterization-after"] },
+    "testName": { "type": "string", "minLength": 1 },
+    "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "expectedFailure": { "type": ["string", "null"] },
+    "observedBehavior": { "type": ["string", "null"] },
+    "startedAt": { "type": "string", "minLength": 1 },
+    "endedAt": { "type": "string", "minLength": 1 },
+    "exitCode": { "type": "integer" },
+    "outputFile": { "type": "string", "minLength": 1 },
+    "testFile": { "type": "string", "minLength": 1 },
+    "testFileSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "testFileSemanticSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "auto-development",
+  "description": "Pinned engineering skills and recoverable automatic development.",
+  "owner": {
+    "name": "Auto Development contributors"
+  },
+  "plugins": [
+    {
+      "name": "auto-development-skills",
+      "source": "./",
+      "description": "The complete pinned Matt Pocock skill library plus auto-development."
+    }
+  ]
+}

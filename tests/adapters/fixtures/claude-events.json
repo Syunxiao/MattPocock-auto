@@ -1,0 +1,9 @@
+[
+  {"hook_event_name":"SubagentStart","event_id":"c-start-1","agent_id":"claude-agent-17","agent_type":"development-implementer","timestamp":"2026-12-02T08:00:00Z"},
+  {"hook_event_name":"PreToolUse","event_id":"c-tool-1","agent_id":"claude-agent-17","tool_name":"Read"},
+  {"hook_event_name":"PostToolUse","event_id":"c-return-1","agent_id":"claude-agent-17","tool_name":"Agent","tool_response":{"agent_id":"claude-agent-17","status":"done"}},
+  {"hook_event_name":"SubagentStop","event_id":"c-stop-1","agent_id":"claude-agent-17","agent_type":"development-implementer","agent_transcript_path":"/tmp/claude-agent-17.jsonl"},
+  {"hook_event_name":"SubagentStop","event_id":"c-stop-1","agent_id":"claude-agent-17","agent_type":"development-implementer"},
+  {"hook_event_name":"SubagentStop","event_id":"c-stale-stop","agent_id":"old-agent-2","agent_type":"development-implementer"},
+  {"hook_event_name":"SubagentStart","event_id":"c-late-start","agent_id":"old-agent-2","agent_type":"development-implementer"}
+]

@@ -1,0 +1,36 @@
+name: Release preview
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require source, policy, generation and history eligibility
+        run: |
+          npm run check:skills
+          npm run check:generated
+          npm test
+          npm run test:python
+          npm run release:check
+      - name: Export, archive and hash candidate
+        shell: bash
+        run: |
+          node scripts/release-audit.mjs --export "$RUNNER_TEMP/auto-development"
+          (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/auto-development.zip" auto-development)
+          sha256sum auto-development.zip > SHA256SUMS
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" auto-development.zip SHA256SUMS --verify-tag --generate-notes --prerelease

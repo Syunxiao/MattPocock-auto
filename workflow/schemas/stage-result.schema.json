@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/stage-result.schema.json",
+  "title": "AZ Coding v4 Stage Result",
+  "type": "object",
+  "required": [
+    "workflowId",
+    "requirementHash",
+    "stage",
+    "agent",
+    "attempt",
+    "status",
+    "summary",
+    "artifacts",
+    "checks",
+    "findings",
+    "nextAction"
+  ],
+  "properties": {
+    "workflowId": { "type": "string", "minLength": 1 },
+    "requirementHash": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "agent": { "type": "string", "minLength": 1 },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["passed", "failed", "blocked"] },
+    "summary": { "type": "string", "minLength": 1 },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$)).+" },
+          "sha256": { "type": "string" },
+          "kind": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "passed"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "command": { "type": "string" },
+          "exitCode": { "type": "integer" },
+          "evidence": { "type": "string" },
+          "evidenceSha256": { "type": "string" },
+          "runnerFailure": { "type": "boolean" },
+          "scope": { "type": "string" },
+          "reviewedAreas": { "type": "array", "items": { "type": "string" } },
+          "failure": {
+            "description": "The machine's own reason for a failed check, copied from the runner's bundle: phase, code, the files an input preflight found missing and how many tests really executed. A check that never ran is reported here instead of being described as a failing test.",
+            "type": "object",
+            "required": ["phase", "code"],
+            "properties": {
+              "phase": { "enum": ["input-preflight", "server-startup", "setup", "execution", "unknown"] },
+              "code": { "type": "string", "minLength": 1 },
+              "message": { "type": "string" },
+              "missingFiles": { "type": "array", "items": { "type": "string" } },
+              "invalidFiles": { "type": "array", "items": { "type": "string" } },
+              "missingFileOwners": { "type": "object" },
+              "executedTests": { "type": "integer" }
+            },
+            "additionalProperties": true
+          },
+          "error": {
+            "description": "A redacted diagnosis for an exception the runner caught, so a real error is never reduced to the word runner_error. phase names the runner's position - profile, selection, input-preflight, step-prepare or step-spawn - and never guesses at the underlying cause.",
+            "type": "object",
+            "required": ["code", "phase"],
+            "properties": {
+              "code": { "enum": ["runner_error", "interrupted"] },
+              "phase": { "type": "string", "minLength": 1 },
+              "checkName": { "type": "string" },
+              "errorName": { "type": "string" },
+              "message": { "type": "string" },
+              "stack": { "type": "string" },
+              "cause": {
+                "type": "object",
+                "properties": {
+                  "errorName": { "type": "string" },
+                  "message": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "disposition"],
+        "allOf": [{
+          "if": { "properties": { "disposition": { "const": "informational" } } },
+          "then": {},
+          "else": { "required": ["severity", "changeType", "preexisting", "ownerSliceId", "affectedSliceIds", "source"] }
+        }, {
+          "if": {
+            "properties": { "disposition": { "enum": ["external_blocker", "informational"] } },
+            "required": ["disposition"]
+          },
+          "then": {
+            "properties": {
+              "ownerSliceId": { "const": null },
+              "affectedSliceIds": { "maxItems": 0 }
+            },
+            "not": { "required": ["files"] }
+          }
+        }, {
+          "if": {
+            "properties": { "disposition": { "const": "actionable" } },
+            "required": ["disposition"]
+          },
+          "then": {
+            "required": ["ownerSliceId"],
+            "properties": { "changeType": { "not": { "const": "documentation" } } }
+          }
+        }, {
+          "if": {
+            "properties": {
+              "disposition": { "const": "actionable" },
+              "changeType": { "enum": ["implementation", "test"] }
+            },
+            "required": ["disposition", "changeType"]
+          },
+          "then": { "properties": { "ownerSliceId": { "type": "string", "minLength": 1 } } }
+        }, {
+          "if": {
+            "properties": { "severity": { "enum": ["P2", "P3", "info"] } },
+            "required": ["severity"]
+          },
+          "then": { "properties": { "disposition": { "const": "informational" } } }
+        }, {
+          "if": {
+            "properties": { "disposition": { "const": "actionable" } },
+            "required": ["disposition"]
+          },
+          "then": { "properties": { "severity": { "enum": ["P0", "P1"] } } }
+        }, {
+          "if": {
+            "properties": { "changeType": { "const": "documentation" } },
+            "required": ["changeType"]
+          },
+          "then": { "properties": { "disposition": { "const": "informational" } } }
+        }],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "severity": {
+            "description": "What the finding costs. P0 blocks what was delivered outright: it does not work, data is lost, or a security hole is open. P1 breaks an acceptance criterion or an end-to-end flow. P2 is a real defect with a workable way around it. P3 is polish and consistency. info is an observation, never a defect to fix. The ladder decides what may be asked for: only P0 and P1 may be actionable, and P2, P3 and info must be informational, so severity and disposition can never disagree.",
+            "enum": ["P0", "P1", "P2", "P3", "info"]
+          },
+          "changeType": { "enum": ["implementation", "test", "contract", "scope", "documentation"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "preexisting": { "type": "boolean" },
+          "disposition": {
+            "description": "What the finding asks the workflow to do. actionable hands the finding back to the slice that owns it and is the only disposition that can turn a result into rework; external_blocker records an obstacle outside this workflow; informational records a fact and asks for nothing. actionable is refused for anything below P1, so a finding that is not worth stopping for must be informational.",
+            "enum": ["actionable", "external_blocker", "informational"]
+          },
+          "source": { "enum": ["system", "review"] },
+          "ownerSliceId": { "type": ["string", "null"] },
+          "affectedSliceIds": { "type": "array", "items": { "type": "string" } },
+          "files": {
+            "description": "Optional repository-relative files involved in an actionable finding; non-actionable findings must omit this field and each path must exist in the repository.",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$)).+" }
+          },
+          "locations": { "type": "array", "items": { "type": "string" } },
+          "rule": { "type": "string" },
+          "failedCheck": { "type": "string" },
+          "evidence": { "type": "string" }
+        },
+        "anyOf": [
+          { "required": ["summary"] },
+          { "required": ["title"] }
+        ],
+        "additionalProperties": true
+      }
+    },
+    "nextAction": { "enum": ["continue", "rework", "block", "retry"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "passed" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "nextAction": { "const": "continue" },
+          "findings": {
+            "items": {
+              "properties": { "disposition": { "const": "informational" } },
+              "required": ["disposition"]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "failed" }, "nextAction": { "const": "rework" } },
+        "required": ["status", "nextAction"]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "properties": { "disposition": { "const": "actionable" } },
+              "required": ["disposition"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "blocked" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "nextAction": { "const": "block" },
+          "findings": {
+            "contains": {
+              "properties": { "disposition": { "const": "external_blocker" } },
+              "required": ["disposition"]
+            },
+            "minContains": 1,
+            "not": {
+              "contains": {
+                "properties": { "disposition": { "const": "actionable" } },
+                "required": ["disposition"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

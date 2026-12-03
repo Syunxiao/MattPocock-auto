@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "events": [
+    { "hook_event_name": "SubagentStart", "event_id": "{{event}}-launch", "agent_id": "{{identity}}", "agent_type": "development-implementer", "turn_id": "{{event}}" },
+    { "hook_event_name": "PreToolUse", "event_id": "{{event}}-running", "agent_id": "{{identity}}", "tool_name": "shell" },
+    { "hook_event_name": "SubagentStop", "event_id": "{{event}}-return", "agent_id": "{{identity}}", "agent_type": "development-implementer", "last_assistant_message": "{{status}}: {{result}}" }
+  ]
+}

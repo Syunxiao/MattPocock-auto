@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, node: '20', python: '3.10'}
+          - {os: ubuntu-latest, node: '22', python: '3.12'}
+          - {os: windows-latest, node: '20', python: '3.10'}
+          - {os: windows-latest, node: '22', python: '3.12'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: npm run check:skills
+      - run: npm run check:generated
+      - run: npm test
+      - run: npm run test:python
+      - run: npm run audit:source
+      - run: npm run release:check

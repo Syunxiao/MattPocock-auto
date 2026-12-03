@@ -1,0 +1,52 @@
+{
+  "name": "auto-development-skills",
+  "version": "0.2.0-preview.1",
+  "type": "module",
+  "description": "The complete pinned Matt Pocock skills plus recoverable automatic development.",
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs --target .",
+    "install:workflow": "node scripts/install.mjs",
+    "generate:hosts": "node adapters/generate.mjs",
+    "test": "node --test",
+    "test:python": "python -m unittest discover -s tests/core -p test_*.py",
+    "test:all": "npm test && npm run test:python",
+    "verify:system": "node workflow/runner/run-system-verification.mjs",
+    "release:check": "node scripts/release-audit.mjs --check-release",
+    "check:skills": "node scripts/check-skills.mjs",
+    "check:generated": "node adapters/generate.mjs --check",
+    "audit:source": "node scripts/release-audit.mjs --check-source",
+    "sync:upstream": "node scripts/sync-upstream.mjs --check"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Syunxiao/MattPocock-auto.git"
+  },
+  "homepage": "https://github.com/Syunxiao/MattPocock-auto#readme",
+  "bugs": {
+    "url": "https://github.com/Syunxiao/MattPocock-auto/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "auto-development": "scripts/cli.mjs"
+  },
+  "files": [
+    ".claude-plugin/",
+    "vendor/",
+    "config/",
+    "skills/",
+    "workflow/",
+    "adapters/",
+    "scripts/",
+    "README.md",
+    "README.zh-CN.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    ".claude/skills/",
+    ".claude/agents/"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "workflowId": "<activeDispatch.workflowId>",
+  "requirementHash": "<activeDispatch.requirementHash>",
+  "stage": "QualityGate",
+  "agent": "development-reviewer",
+  "attempt": 1,
+  "status": "passed",
+  "summary": "<evidence-based quality review summary>",
+  "artifacts": [{
+    "path": "<activeDispatch.reportFile>",
+    "sha256": "<sha256sum of the report file>"
+  }],
+  "checks": [
+    {
+      "name": "system-verification",
+      "scope": "system",
+      "command": "npm run verify:system",
+      "passed": true,
+      "exitCode": 0,
+      "evidence": "<activeDispatch.evidenceFile>",
+      "evidenceSha256": "<copied from --describe-result>"
+    },
+    {
+      "name": "standards-review",
+      "scope": "review",
+      "passed": true,
+      "reviewedAreas": [
+        "requirement-coverage",
+        "slice-scope",
+        "contracts",
+        "error-handling",
+        "project-standards",
+        "generated-artifacts",
+        "unowned-changes",
+        "security"
+      ]
+    }
+  ],
+  "findings": [],
+  "nextAction": "continue"
+}

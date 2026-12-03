@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://az.local/schemas/clarify-request.schema.json",
+  "title": "AZ Coding v4 Clarify Request",
+  "type": "object",
+  "required": ["status", "round", "summary", "questions", "assumptions"],
+  "properties": {
+    "status": {
+      "enum": [
+        "needs_clarification",
+        "ready"
+      ]
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The current RequirementClarify dispatch attempt handled by the expert."
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "needs_clarification" } }, "required": ["status"] },
+      "then": { "properties": { "questions": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "ready" } }, "required": ["status"] },
+      "then": { "properties": { "questions": { "maxItems": 0 } } }
+    }
+  ],
+  "additionalProperties": false
+}

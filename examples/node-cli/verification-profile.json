@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "requiredCoverage": ["node-cli-smoke"],
+  "checks": [
+    { "id": "node-smoke", "name": "Node CLI smoke", "program": "node", "args": ["examples/node-cli/index.mjs", "check"], "inputs": ["examples/node-cli/index.mjs"], "covers": ["node-cli-smoke"] },
+    { "id": "optional-docs", "name": "Optional generated docs check", "program": "node", "args": ["-e", "process.exit(0)"], "required": false, "inputs": ["examples/node-cli/generated/API.md"] }
+  ]
+}

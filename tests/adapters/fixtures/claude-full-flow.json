@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "events": [
+    { "hook_event_name": "SubagentStart", "event_id": "{{event}}-launch", "agent_id": "{{identity}}", "agent_type": "development-implementer", "timestamp": "2026-12-02T08:00:00Z" },
+    { "hook_event_name": "PreToolUse", "event_id": "{{event}}-running", "agent_id": "{{identity}}", "tool_name": "Read" },
+    { "hook_event_name": "PostToolUse", "event_id": "{{event}}-return", "agent_id": "{{identity}}", "tool_name": "Agent", "tool_response": { "agent_id": "{{identity}}", "status": "{{status}}", "result": "{{result}}" } },
+    { "hook_event_name": "SubagentStop", "event_id": "{{event}}-stop", "agent_id": "{{identity}}", "agent_type": "development-implementer" }
+  ]
+}

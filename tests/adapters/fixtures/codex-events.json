@@ -1,0 +1,7 @@
+[
+  {"hook_event_name":"SubagentStart","event_id":"x-start-1","agent_id":"codex-agent-9","agent_type":"development-implementer","turn_id":"turn-42"},
+  {"hook_event_name":"PreToolUse","event_id":"x-tool-1","agent_id":"codex-agent-9","tool_name":"shell"},
+  {"hook_event_name":"SubagentStop","event_id":"x-stop-1","agent_id":"codex-agent-9","agent_type":"development-implementer","agent_transcript_path":"/tmp/codex-agent-9.jsonl","stop_hook_active":false,"last_assistant_message":"slice result handed back"},
+  {"hook_event_name":"SubagentStop","event_id":"x-stop-1","agent_id":"codex-agent-9","agent_type":"development-implementer","last_assistant_message":"duplicate callback"},
+  {"hook_event_name":"SubagentStart","event_id":"x-stale-generation","agent_id":"codex-agent-10","agent_type":"development-implementer","auto_development_generation":0}
+]

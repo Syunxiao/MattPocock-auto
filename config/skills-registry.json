@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "upstream": {
+    "repository": "mattpocock/skills",
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+  },
+  "skills": [
+    {
+      "name": "ask-matt",
+      "source": "vendor/mattpocock-skills/skills/engineering/ask-matt",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "code-review",
+      "source": "vendor/mattpocock-skills/skills/engineering/code-review",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "codebase-design",
+      "source": "vendor/mattpocock-skills/skills/engineering/codebase-design",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "diagnosing-bugs",
+      "source": "vendor/mattpocock-skills/skills/engineering/diagnosing-bugs",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions",
+        "optional-bash-hitl-loop"
+      ],
+      "requirements": [],
+      "optionalRequirements": [
+        "bash"
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "source": "vendor/mattpocock-skills/skills/engineering/domain-modeling",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "vendor/mattpocock-skills/skills/engineering/grill-with-docs",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "implement",
+      "source": "vendor/mattpocock-skills/skills/engineering/implement",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "implement-spec",
+      "source": "vendor/mattpocock-skills/skills/engineering/implement-spec",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "source": "vendor/mattpocock-skills/skills/engineering/improve-codebase-architecture",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "pr",
+      "source": "vendor/mattpocock-skills/skills/engineering/pr",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "prototype",
+      "source": "vendor/mattpocock-skills/skills/engineering/prototype",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "research",
+      "source": "vendor/mattpocock-skills/skills/engineering/research",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "retro",
+      "source": "vendor/mattpocock-skills/skills/engineering/retro",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "source": "vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "tdd",
+      "source": "vendor/mattpocock-skills/skills/engineering/tdd",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "to-spec",
+      "source": "vendor/mattpocock-skills/skills/engineering/to-spec",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "to-tickets",
+      "source": "vendor/mattpocock-skills/skills/engineering/to-tickets",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "triage",
+      "source": "vendor/mattpocock-skills/skills/engineering/triage",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "wayfinder",
+      "source": "vendor/mattpocock-skills/skills/engineering/wayfinder",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "wizard",
+      "source": "vendor/mattpocock-skills/skills/engineering/wizard",
+      "category": "engineering",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "interactive-bash-wizard"
+      ],
+      "requirements": [
+        "bash"
+      ]
+    },
+    {
+      "name": "chief-of-staff",
+      "source": "vendor/mattpocock-skills/skills/in-progress/chief-of-staff",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "claude-handoff",
+      "source": "vendor/mattpocock-skills/skills/in-progress/claude-handoff",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "claude-background-handoff"
+      ],
+      "requirements": [
+        "claude-cli",
+        "bash"
+      ],
+      "nativeHosts": [
+        "claude"
+      ],
+      "notes": "Codex can discover this skill, but execution requires the external Claude CLI; no native Codex background handoff is supplied."
+    },
+    {
+      "name": "loop-me",
+      "source": "vendor/mattpocock-skills/skills/in-progress/loop-me",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "perfect-docs",
+      "source": "vendor/mattpocock-skills/skills/in-progress/perfect-docs",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "source": "vendor/mattpocock-skills/skills/in-progress/setup-ts-deep-modules",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "target-project-dependency-cruiser-setup"
+      ],
+      "requirements": [
+        "typescript-project"
+      ]
+    },
+    {
+      "name": "software-factory",
+      "source": "vendor/mattpocock-skills/skills/in-progress/software-factory",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "writing-beats",
+      "source": "vendor/mattpocock-skills/skills/in-progress/writing-beats",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "writing-fragments",
+      "source": "vendor/mattpocock-skills/skills/in-progress/writing-fragments",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "writing-shape",
+      "source": "vendor/mattpocock-skills/skills/in-progress/writing-shape",
+      "category": "in-progress",
+      "status": "experimental",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "git-guardrails-claude-code",
+      "source": "vendor/mattpocock-skills/skills/misc/git-guardrails-claude-code",
+      "category": "misc",
+      "status": "unmaintained",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "claude-hooks"
+      ],
+      "requirements": [
+        "claude-code",
+        "bash"
+      ],
+      "nativeHosts": [
+        "claude"
+      ],
+      "notes": "Installs Claude Code hooks only; it does not enforce Codex command execution."
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "source": "vendor/mattpocock-skills/skills/misc/migrate-to-shoehorn",
+      "category": "misc",
+      "status": "unmaintained",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "scaffold-exercises",
+      "source": "vendor/mattpocock-skills/skills/misc/scaffold-exercises",
+      "category": "misc",
+      "status": "unmaintained",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "setup-pre-commit",
+      "source": "vendor/mattpocock-skills/skills/misc/setup-pre-commit",
+      "category": "misc",
+      "status": "unmaintained",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "target-project-precommit-setup"
+      ],
+      "requirements": [
+        "node-project",
+        "git"
+      ]
+    },
+    {
+      "name": "grill-me",
+      "source": "vendor/mattpocock-skills/skills/productivity/grill-me",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "grilling",
+      "source": "vendor/mattpocock-skills/skills/productivity/grilling",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "handoff",
+      "source": "vendor/mattpocock-skills/skills/productivity/handoff",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "teach",
+      "source": "vendor/mattpocock-skills/skills/productivity/teach",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "to-questionnaire",
+      "source": "vendor/mattpocock-skills/skills/productivity/to-questionnaire",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "wait-what",
+      "source": "vendor/mattpocock-skills/skills/productivity/wait-what",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "writing-for-agents",
+      "source": "vendor/mattpocock-skills/skills/productivity/writing-for-agents",
+      "category": "productivity",
+      "status": "stable",
+      "invocation": "model",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "instructions"
+      ],
+      "requirements": []
+    },
+    {
+      "name": "auto-development",
+      "source": "skills/auto-development",
+      "category": "automation",
+      "status": "stable",
+      "invocation": "user",
+      "hosts": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "coordinator",
+        "verification",
+        "foreground-specialists"
+      ],
+      "requirements": [
+        "node",
+        "python",
+        "git"
+      ]
+    }
+  ]
+}

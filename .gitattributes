@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+# Upstream bytes and generated skill copies must match the pinned hash inventory.
+vendor/** -text
+.agents/skills/** -text
+.claude/skills/** -text
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
