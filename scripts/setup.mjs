@@ -26,9 +26,9 @@ function parse(argv) {
 }
 function probe(commands) {
   for (const command of commands) {
-    let r = spawnSync(command, ['--version'], {encoding: 'utf8', timeout: 5000, windowsHide: true});
-    if (process.platform === 'win32' && r.error?.code === 'ENOENT' && ['claude', 'codex'].includes(command))
-      r = spawnSync('cmd.exe', ['/d', '/c', `${command} --version`], {encoding: 'utf8', timeout: 5000, windowsHide: true});
+    const r = process.platform === 'win32' && ['claude', 'codex'].includes(command)
+      ? spawnSync('cmd.exe', ['/d', '/c', `${command} --version`], {encoding: 'utf8', timeout: 5000, windowsHide: true})
+      : spawnSync(command, ['--version'], {encoding: 'utf8', timeout: 5000, windowsHide: true});
     if (r.status === 0) return {command, version: `${r.stdout}${r.stderr}`.trim().split(/\r?\n/)[0]};
   }
   return null;

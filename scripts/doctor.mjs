@@ -17,11 +17,11 @@ function parseArgs(argv) {
 }
 function executableVersion(candidates) {
   for (const command of candidates) {
-    let result = spawnSync(command, ['--version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });
-    // npm installs these CLIs as Windows cmd shims. Only fixed version probes
-    // use cmd; target paths, profile commands and user arguments never do.
-    if (process.platform === 'win32' && result.error?.code === 'ENOENT' && ['claude','codex'].includes(command))
-      result = spawnSync('cmd.exe', ['/d','/c',`${command} --version`], {encoding:'utf8',timeout:5000,windowsHide:true});
+    // Resolve the npm cmd shim in normal Windows PATH order, rather than
+    // accidentally reporting a later IDE-bundled exe. Only fixed probes use cmd.
+    const result = process.platform === 'win32' && ['claude','codex'].includes(command)
+      ? spawnSync('cmd.exe', ['/d','/c',`${command} --version`], {encoding:'utf8',timeout:5000,windowsHide:true})
+      : spawnSync(command, ['--version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });
     if (result.status === 0) return {command, version: `${result.stdout}${result.stderr}`.trim().split(/\r?\n/, 1)[0]};
   }
   return null;

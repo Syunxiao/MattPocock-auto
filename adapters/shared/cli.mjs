@@ -17,9 +17,10 @@ export async function runAdapter({ host, normalize }) {
   const env = process.env;
   const nativeContext = hostHookOutput ? dispatchContext(project, host) : null;
   if (hostHookOutput) {
-    inputs = nativeContext ? inputs.filter(input => belongsToDispatch(input, nativeContext)) : [];
-    if (!inputs.length) { process.stdout.write(`${JSON.stringify(host === 'codex' ? {} : {continue:true})}\n`); return; }
     statePath ??= path.join(project, '.auto-development/adapter-state', `${host}.json`);
+    const observed = nativeContext && fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null;
+    inputs = nativeContext ? inputs.filter(input => belongsToDispatch(input, nativeContext, observed)) : [];
+    if (!inputs.length) { process.stdout.write(`${JSON.stringify(host === 'codex' ? {} : {continue:true})}\n`); return; }
   }
   if (!hostHookOutput && (!env.AUTO_DEVELOPMENT_WORKFLOW_ID || !env.AUTO_DEVELOPMENT_STAGE || !Number.isInteger(Number(env.AUTO_DEVELOPMENT_ATTEMPT)) || !Number.isInteger(Number(env.AUTO_DEVELOPMENT_GENERATION)))) {
     throw new Error('AUTO_DEVELOPMENT_WORKFLOW_ID, AUTO_DEVELOPMENT_STAGE, AUTO_DEVELOPMENT_ATTEMPT, and AUTO_DEVELOPMENT_GENERATION must identify the active dispatch');

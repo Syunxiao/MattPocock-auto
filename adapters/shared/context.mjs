@@ -23,9 +23,15 @@ export function dispatchContext(project, host) {
     agentType: active.agent, boundId: lease.agentId ?? null, leaseStatus: lease.status};
 }
 
-export function belongsToDispatch(input, context) {
+export function belongsToDispatch(input, context, observed) {
   const identity = input.agent_id ?? input.tool_response?.agent_id ?? input.tool_response?.agentId;
   if (context.boundId) return identity === context.boundId;
-  return context.leaseStatus === 'launching' && input.hook_event_name === 'SubagentStart'
-    && input.agent_type === context.agentType && typeof identity === 'string' && identity.length > 0;
+  if (context.leaseStatus !== 'launching') return false;
+  if (input.hook_event_name === 'SubagentStart')
+    return input.agent_type === context.agentType && typeof identity === 'string' && identity.length > 0;
+  // Foreground hosts can expose the returned ID only after Stop/PostToolUse.
+  // Retain observations for the actual Start identity without binding or
+  // otherwise mutating the coordinator's lease from a callback.
+  return observed?.host === context.host && observed.active?.identity === identity
+    && ['workflowId', 'stage', 'attempt', 'generation', 'sliceId'].every(key => observed.dispatch?.[key] === context[key]);
 }
